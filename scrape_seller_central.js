@@ -1,5 +1,18 @@
+/**
+ * Amazon Seller Central Inventory Scraper
+ *
+ * Usage:
+ *   1. Log into Amazon Seller Central
+ *   2. Navigate to your inventory/manage inventory page
+ *   3. Open browser console (F12 or Cmd+Option+I)
+ *   4. Paste this entire script and press Enter
+ *   5. A CSV file will download automatically
+ *
+ * Disclaimer: Use responsibly and in accordance with Amazon's Terms of Service.
+ */
+
 (async () => {
-  const PAGES = 1; // set to 2,3,... if you want it to click “Next” that many times
+  const PAGES = 1; // set to 2,3,... if you want it to click "Next" that many times
   const PAGE_DELAY_MS = 1600; // wait between page flips
 
   function q(sel, root = document) {
@@ -128,7 +141,7 @@
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "pearson_inventory.csv";
+  a.download = "inventory.csv";
   a.click();
   console.log("Rows:", all.length, all);
 })();

@@ -1,19 +1,26 @@
 
 """
-Embed 90x90 thumbnails in an Excel workbook from a CSV of Amazon books.
+Embed resized thumbnails in an Excel workbook from a CSV/Excel file with image URLs.
+
+Features:
+  - Downloads images from URLs in a CSV/Excel column
+  - Resizes images to specified dimensions (default: 90x90)
+  - Embeds thumbnails directly into Excel workbook
+  - Supports ASIN fallback for Amazon product images
+  - Outputs a single .xlsx file with all data + images
 
 Defaults:
-  CSV input : ~/Downloads/pearson_inventory.csv
-  Output    : ~/Downloads/pearson_inventory_with_covers.xlsx
+  CSV input : ~/Downloads/inventory.csv
+  Output    : ~/Downloads/inventory_with_covers.xlsx
   Image col : "image" (header with URLs)
   Size      : 90 x 90 px
 
 Usage:
-  python3 embed_covers.py
-  python3 embed_covers.py --csv "/path/to/your.csv" --out "/path/to/out.xlsx" --img-col image --size 90
+  python embed_covers.py
+  python embed_covers.py --csv "/path/to/your.csv" --out "/path/to/out.xlsx" --img-col image --size 90
 
 Requires:
-  pip install pandas requests pillow XlsxWriter openpyxl
+  pip install pandas requests pillow xlsxwriter openpyxl
 """
 
 import os
@@ -47,8 +54,8 @@ def asin_cdn_fallback(asin: str) -> str:
 
 def main():
     home_dl = os.path.expanduser("~/Downloads")
-    default_csv = os.path.join(home_dl, "pearson_inventory.csv")
-    default_out = os.path.join(home_dl, "pearson_inventory_with_covers.xlsx")
+    default_csv = os.path.join(home_dl, "inventory.csv")
+    default_out = os.path.join(home_dl, "inventory_with_covers.xlsx")
 
     ap = argparse.ArgumentParser(description="Embed 90x90 thumbnails in an Excel workbook from a CSV.")
     ap.add_argument("--csv", default=default_csv, help="Path to input CSV (default: %(default)s)")
